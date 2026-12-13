@@ -1,0 +1,17 @@
+/* v5: contrast, touch targets, mobile details, sample-review badge */
+#of{background:#ffffff1f;color:#fff;border:1px solid #ffffff80}
+#of:hover{background:#ffffff33}
+.smp{font-size:.68rem;font-weight:600;padding:2px 7px;border-radius:99px;border:1px solid currentColor;opacity:.7;margin-inline:6px;vertical-align:middle}
+.save{position:absolute}
+.save::after{content:"";position:absolute;inset:-8px}
+.rs button{min-width:44px;min-height:44px}
+.chip{min-height:44px}
+.tag.it{min-height:40px;display:inline-flex;align-items:center}
+.adstrip .x,.promo .x{min-width:36px;min-height:36px}
+.adstrip .cta{min-height:36px}
+@media(max-width:700px){
+.hb{width:44px;height:44px}
+#ft a{display:inline-flex;align-items:center;min-height:44px}
+.dgrid>.poster{width:120px;max-width:36vw;aspect-ratio:2/3;height:auto}
+.dgrid{gap:14px}
+}

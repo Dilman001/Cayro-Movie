@@ -1,0 +1,13 @@
+.ashell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.side{background:var(--sf);border-inline-end:1px solid var(--bd);padding:20px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.side .n{padding:9px 12px;border-radius:10px;color:var(--mt);font-weight:600}.side .n:hover,.side .n.on{background:var(--sf2);color:var(--tx)}.side small{color:var(--mt);margin-bottom:14px}
+.adm{padding:24px;min-width:0}.adm h1{font-size:1.9rem;margin-bottom:6px}.adm h2{font-size:1.15rem;margin:26px 0 12px}.adm .sub{color:var(--mt);margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.stat{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px}.stat b{display:block;font-size:1.8rem}.stat span{color:var(--mt);font-size:.85rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.box{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:16px;min-width:0}
+.bar{display:grid;grid-template-columns:90px 1fr 34px;align-items:center;gap:10px;margin:7px 0;font-size:.85rem}.bar i{display:block;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.wx{overflow-x:auto}.tb{width:100%;border-collapse:collapse;min-width:520px}.tb th,.tb td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--bd)}.tb th{color:var(--mt);font-size:.82rem}
+.tool{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.tool input{background:var(--sf);border:1px solid var(--bd);border-radius:10px;height:40px;padding:0 12px;flex:1;min-width:160px}
+.btn.s{padding:6px 14px;font-size:.85rem}.btn.d{color:#f87171}
+.fm{padding:22px;display:grid;gap:2px;max-height:88vh;overflow:auto}.fm .fld{max-width:none}.fld.row{display:flex;align-items:center;gap:8px}.fld.row input{width:auto}.prev{max-width:150px;border-radius:8px;margin-top:6px}
+@media(max-width:860px){.ashell{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.side small{display:none}.adm{padding:16px}}
+.side .logo{white-space:nowrap}

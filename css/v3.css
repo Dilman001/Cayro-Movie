@@ -1,0 +1,115 @@
+/* ===== v3: hero, cards, genres, details, language switch, Arabic + Kurdish ===== */
+:root{--r:16px}
+
+/* Hero: soft ambient backdrop + a sharp poster (a small poster stretched to full width was blurry) */
+.hero{min-height:min(70vh,600px)}.hero .wrap{padding-bottom:56px}
+.hero .bg:not([data-src=bd]){filter:blur(28px) saturate(1.4) brightness(.75);transform:scale(1.25)}
+.hero .wrap{display:grid;grid-template-rows:1fr repeat(4,auto);grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(24px,5vw,72px);align-items:end}
+.hero .wrap>*{grid-column:1}
+.hero .wrap>.hp{grid-column:2;grid-row:1/6;align-self:end;margin-bottom:4px}
+.hp{display:block;width:clamp(190px,19vw,280px);border-radius:20px;transform:rotate(2.5deg);transition:transform .5s var(--ease);box-shadow:0 30px 70px #000a,0 0 0 1px #fff3,0 0 90px color-mix(in srgb,var(--ac) 38%,transparent)}
+[dir=rtl] .hp{transform:rotate(-2.5deg)}
+.hp:hover{transform:none}
+.hp .poster{border-radius:20px;box-shadow:none;font-size:1.3rem}
+.dots button{height:5px;background:#ffffff45}
+.dots .on{background:linear-gradient(90deg,var(--ac),var(--ac2))}
+@media(max-width:860px){
+ .hero .wrap{display:block}.hp{display:none}
+ .hero .bg:not([data-src=bd]){filter:blur(12px) brightness(.7);transform:scale(1.12)}
+}
+
+/* Cards */
+.poster{border-radius:var(--r)}
+.card .poster::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#000d,#0000 55%);opacity:0;transition:opacity .3s}
+.card:hover .poster::after,.card:focus-within .poster::after{opacity:1}
+.card .pl{position:absolute;z-index:3;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2));box-shadow:0 8px 26px #000a;opacity:0;transform:scale(.7);transition:opacity .25s,transform .3s var(--ease)}
+.card .pl svg{width:22px;height:22px;margin-inline-start:3px}
+.card:hover .pl,.card .pl:focus-visible{opacity:1;transform:none}
+@media(hover:none){.card .pl{display:none}}
+.rate{display:block;padding:3px 9px;border-radius:99px;font-style:normal;background:#000a;border:1px solid #fff2;z-index:2}
+.rate::first-letter{color:var(--gold)}
+.mine{top:42px;z-index:2}
+.save{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#000a;border:1px solid #fff3;backdrop-filter:blur(6px);font-size:1.1rem;line-height:1}
+.save.in{background:var(--ac);border-color:transparent}
+.ct{margin-top:10px}
+.card small{display:flex;align-items:center;gap:7px;font-size:.82rem}
+.gd{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));flex:none}
+.rb{background:var(--sf);color:var(--tx);border-color:var(--bd);box-shadow:var(--sh);top:calc(clamp(140px,17vw,200px)*.75 - 8px)}
+.rb.pv{inset-inline-start:-12px}.rb.nx{inset-inline-end:-12px}
+@media(min-width:1700px){.rb{top:calc(220px*.75 - 8px)}}
+
+/* Genre tiles */
+.genres{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.g{--c1:#6d28d9;--c2:#2563eb;position:relative;overflow:hidden;isolation:isolate;height:118px;min-width:0;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:2px;padding:14px 16px;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:var(--sh);transition:transform .3s var(--ease),box-shadow .3s}
+.g::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 100% 0,#fff3,transparent 55%),linear-gradient(0deg,#0008,transparent 62%)}
+.g .gn{font-size:1.08rem;font-weight:800;text-shadow:0 1px 10px #0006}
+.g small{font-size:.76rem;font-weight:600;opacity:.85}
+.g .gp{position:absolute;z-index:-1;inset-inline-end:-4%;top:12%;width:38%;aspect-ratio:2/3;border-radius:10px;background:#ffffff1f;transform:rotate(9deg);box-shadow:0 12px 30px #0007;transition:transform .4s var(--ease)}
+[dir=rtl] .g .gp{transform:rotate(-9deg)}
+.g .ge{position:absolute;top:10px;inset-inline-start:12px;font-style:normal;font-size:1.5rem;filter:drop-shadow(0 2px 6px #0006)}
+.g:hover,.g:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px #0007}
+.g:hover .gp{transform:rotate(4deg) translateY(-6px) scale(1.05)}
+[dir=rtl] .g:hover .gp{transform:rotate(-4deg) translateY(-6px) scale(1.05)}
+.g[data-g=action]{--c1:#7f1d1d;--c2:#ea580c}.g[data-g=animation]{--c1:#0e7490;--c2:#a855f7}.g[data-g=comedy]{--c1:#c2410c;--c2:#f59e0b}
+.g[data-g=drama]{--c1:#4c1d95;--c2:#be123c}.g[data-g=romance]{--c1:#9d174d;--c2:#fb7185}.g[data-g=scifi]{--c1:#1e3a8a;--c2:#06b6d4}
+.g[data-g=thriller]{--c1:#0f172a;--c2:#0f766e}.g[data-g=war]{--c1:#374151;--c2:#78716c}.g[data-g=anime]{--c1:#be185d;--c2:#6366f1}
+.g[data-g=crime]{--c1:#111827;--c2:#b91c1c}.g[data-g=fantasy]{--c1:#4c1d95;--c2:#10b981}.g[data-g=horror]{--c1:#1c1917;--c2:#991b1b}
+.g[data-g=cartoon]{--c1:#2563eb;--c2:#f59e0b}.g[data-g=adventure]{--c1:#065f46;--c2:#d97706}.g[data-g=mystery]{--c1:#312e81;--c2:#0d9488}
+.g[data-g=family]{--c1:#db2777;--c2:#f59e0b}.g[data-g=documentary]{--c1:#44403c;--c2:#0ea5e9}
+@media(max-width:600px){.genres{grid-template-columns:repeat(2,minmax(0,1fr))}.g{height:100px}}
+
+/* Details banner: the image sits on its own layer, so names, tags and rating stay visible */
+.bdb{position:absolute;inset:0}
+.bdb:not([data-src=bd]){filter:blur(30px) saturate(1.35);transform:scale(1.3)}
+.dgrid{grid-template-columns:clamp(180px,22vw,290px) 1fr;gap:clamp(20px,4vw,48px);padding-top:64px;padding-bottom:48px}
+.dgrid>.poster{border-radius:20px;box-shadow:0 30px 70px #000a,0 0 0 1px #fff3}
+.dgrid h1{text-shadow:0 2px 28px #0008}
+.dgrid .meta .tag{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0}
+.crew{gap:10px;margin-top:14px}
+.cl2{min-width:72px;font-size:.88rem;font-weight:600;color:#ffffffb8}
+.pchip{padding:4px 14px 4px 4px;font-size:.88rem;background:#0006;backdrop-filter:blur(8px)}
+[dir=rtl] .pchip{padding:4px 4px 4px 14px}
+.crew .pchip .av,.crew .pchip .av.im{width:34px;height:34px;font-size:.7rem}
+@media(max-width:860px){.dgrid{grid-template-columns:128px 1fr;gap:16px;padding-top:36px}}
+@media(max-width:480px){.dgrid{grid-template-columns:1fr}.dgrid>.poster{width:150px}}
+
+/* Language switch */
+.lgx{display:flex;gap:2px;padding:3px;border:1px solid var(--bd);border-radius:99px;background:var(--sf)}
+.lgx button{border:0;background:none;color:var(--mt);height:30px;padding:0 12px;border-radius:99px;font-weight:700;font-size:.8rem;cursor:pointer;transition:background .2s,color .2s}
+.lgx button:hover{color:var(--tx)}
+.lgx button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+
+/* Arabic + Kurdish Sorani: Latin titles keep Manrope, Arabic script gets taller line height, no tracking */
+[dir=rtl] body{font-family:Manrope,"Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.75;letter-spacing:0}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .btn,[dir=rtl] .gn,[dir=rtl] .ct,[dir=rtl] nav a,[dir=rtl] .bn a{font-family:Manrope,"Noto Kufi Arabic","Noto Sans Arabic",sans-serif}
+[dir=rtl] h1,[dir=rtl] h2{line-height:1.35}
+[dir=rtl] .hero h1,[dir=rtl] .dgrid h1{font-size:clamp(2rem,5vw,3.6rem)}
+[dir=rtl] p,[dir=rtl] .prose{line-height:1.9}
+[dir=rtl] .meta,[dir=rtl] .card small,[dir=rtl] .tag{line-height:1.5}
+[dir=rtl] .btn{padding-block:9px}
+[dir=rtl] .brand small,[dir=rtl] .qh{letter-spacing:0}
+[dir=rtl] .ndm{min-width:320px}
+[dir=rtl] .rb{transform:none}
+html[lang=ckb] body{font-family:Manrope,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif}
+/* English titles/synopses inside RTL pages: sit on the inline-start edge, tighter line height than Arabic UI text */
+[dir=rtl] .hero h1,[dir=rtl] .hero p,[dir=rtl] .dgrid h1,[dir=rtl] .dgrid p{text-align:right}
+[dir=rtl] .hero h1,[dir=rtl] .dgrid h1{line-height:1.2}
+[dir=rtl] .hero p,[dir=rtl] .dgrid p{line-height:1.6}
+.aw li{unicode-bidi:plaintext}
+
+/* Loading shimmer while a poster image is on its way (stops after a few passes if no image exists) */
+.poster:not(.im)::before{background:linear-gradient(100deg,transparent 30%,#ffffff40 50%,transparent 70%) 0 0/250% 100%,linear-gradient(0deg,#000a,transparent 60%);animation:shim 1.6s linear 3}
+@keyframes shim{from{background-position:150% 0,0 0}to{background-position:-100% 0,0 0}}
+[dir=rtl] .poster:not(.im)::before{animation-direction:reverse}
+.qr .poster::before,.srow .poster::before{animation:none}
+
+/* Touch screens: quieter add button */
+@media(hover:none){.card .save{width:30px;height:30px;opacity:.85;font-size:1rem}}
+
+/* Movies / Series pages: same look as home */
+.filters{border-radius:18px}
+.chip.on{background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.chip{padding:7px 16px}
+.pg h1,.wrap>h2:first-child{margin-bottom:16px}
+.sel:focus-visible,input.sel:focus{border-color:var(--ac);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+[dir=rtl] .ct,[dir=rtl] .card small{text-align:right}
